@@ -13,78 +13,132 @@
 }
 
 body {
-  @apply m-0 min-w-[320px] bg-[#fafafa] text-slate-800 antialiased;
-}
-
-button,
-input {
-  font: inherit;
+  @apply m-0 min-w-[320px] antialiased;
 }
 
 button {
-  @apply cursor-pointer;
+  font: inherit;
 }
 
-.app-container {
-  @apply bg-[#fafafa];
+button:focus-visible {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
 }
 
-.taskflow-panel {
-  @apply overflow-hidden rounded-[20px] border border-[#dedede] bg-white;
+.brand-mark {
+  @apply flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/20;
 }
 
-.workspace-badge {
-  @apply rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700;
+.dashboard-card {
+  @apply rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.035)] sm:p-6;
 }
 
-.stat-box {
-  @apply rounded-2xl bg-slate-50 p-4;
+.metric-card {
+  @apply rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.035)] sm:p-5;
 }
 
-.stat-box-complete {
-  @apply bg-emerald-50;
+.metric-icon {
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl;
 }
 
-.task-input {
-  @apply rounded-xl border border-transparent bg-slate-50 px-3 py-2.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-indigo-300 focus:ring-2 focus:ring-indigo-100;
+.metric-icon-blue {
+  @apply bg-blue-50 text-blue-600;
 }
 
-.primary-btn {
-  @apply shrink-0 rounded-xl bg-indigo-600 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300;
+.metric-icon-violet {
+  @apply bg-violet-50 text-violet-600;
 }
 
-.filter-btn {
-  @apply rounded-full px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100;
+.metric-icon-green {
+  @apply bg-emerald-50 text-emerald-600;
 }
 
-.filter-btn.filter-all {
-  @apply bg-violet-100 text-violet-700;
+.metric-icon-amber {
+  @apply bg-amber-50 text-amber-600;
 }
 
-.filter-btn.filter-pending {
-  @apply bg-slate-100 text-slate-800;
+.metric-icon-cyan {
+  @apply bg-cyan-50 text-cyan-700;
 }
 
-.filter-btn.filter-completed {
-  @apply bg-emerald-100 text-emerald-700;
+.section-icon {
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600;
 }
 
-.task-card {
-  @apply flex items-center rounded-xl bg-slate-50 px-3 py-3;
+.activity-icon {
+  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full;
 }
 
-.task-check {
-  @apply flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-slate-400 text-[11px] font-bold text-white transition-colors hover:bg-indigo-500;
+.activity-icon-click {
+  @apply bg-blue-50 text-blue-600;
 }
 
-.task-check-complete {
-  @apply bg-emerald-600 hover:bg-emerald-700;
+.activity-icon-scroll {
+  @apply bg-violet-50 text-violet-600;
 }
 
-.delete-btn {
-  @apply ml-2 shrink-0 px-1 text-xs font-medium text-red-600 hover:text-red-800;
+.activity-icon-form {
+  @apply bg-cyan-50 text-cyan-700;
 }
 
-.empty-state {
-  @apply rounded-xl bg-slate-50 px-4 py-6 text-center text-sm text-slate-500;
+.activity-icon-location {
+  @apply bg-emerald-50 text-emerald-600;
+}
+
+.activity-icon-system {
+  @apply bg-slate-100 text-slate-500;
+}
+
+.event-count {
+  @apply rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-500;
+}
+
+.detail-row {
+  @apply flex min-h-[54px] items-center justify-between gap-4 py-2.5;
+}
+
+.detail-row dt {
+  @apply flex shrink-0 items-center gap-2.5 text-xs font-medium text-slate-500;
+}
+
+.detail-row dd {
+  @apply min-w-0 text-right text-xs font-semibold text-slate-700;
+}
+
+.detail-row-url dd {
+  @apply max-w-[65%] truncate font-medium text-blue-700;
+}
+
+.detail-icon {
+  @apply flex h-7 w-7 items-center justify-center rounded-lg bg-slate-50 text-slate-500;
+}
+
+.location-mark {
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600;
+}
+
+.location-button {
+  @apply shrink-0 rounded-xl bg-blue-600 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60;
+}
+
+.status-dot {
+  @apply h-2 w-2 rounded-full bg-slate-300;
+}
+
+.status-dot-active {
+  @apply bg-emerald-500 ring-4 ring-emerald-50;
+}
+
+.live-indicator {
+  @apply relative h-2 w-2 rounded-full bg-emerald-500;
+}
+
+.live-indicator::after {
+  content: "";
+  @apply absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-60;
+}
+
+@media (max-width: 420px) {
+  .dashboard-card {
+    @apply p-4;
+  }
 }
